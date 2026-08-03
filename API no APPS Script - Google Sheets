@@ -1,0 +1,17 @@
+Função adicionada em na planilha Google Sheets - Extensões/Apps Script
+https://docs.google.com/spreadsheets/d/1W8_8We9irxQZyo4s76xO0POFPRbSWDhtGlWTga3kWgM/edit?pli=1&gid=0#gid=0
+
+function doGet(e) {
+  // Pega o nome da aba pela URL (ex: ?aba=Avisos)
+  var nomeDaAba = e.parameter.aba; 
+  
+  var planilha = SpreadsheetApp.getActiveSpreadsheet();
+  var guia = planilha.getSheetByName(nomeDaAba);
+  
+  // Pega todos os dados da aba exatamente como aparecem na tela (com R$, datas, etc)
+  var dados = guia.getDataRange().getDisplayValues();
+  
+  // Converte para JSON e libera o CORS nativamente!
+  return ContentService.createTextOutput(JSON.stringify(dados))
+    .setMimeType(ContentService.MimeType.JSON);
+}
