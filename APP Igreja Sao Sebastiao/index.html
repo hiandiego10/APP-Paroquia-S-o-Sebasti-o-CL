@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paróquia São Sebastião</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5d2906;
+            --accent-color: #e67e22;
+            --accent-light: #fdf2e9;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100vh;
+            background-image: url('igreja.jpg');
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            filter: brightness(0.35) contrast(1.05);
+            z-index: -1;
+        }
+
+        /* Novo Cabeçalho Premium e Estruturado */
+        header {
+            background-color: rgba(93, 41, 6, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .header-icon {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffcc80;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .header-text span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            opacity: 0.9;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 24px 20px;
+            overflow-y: auto;
+            margin-bottom: 90px;
+            z-index: 1;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { 
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards Estilo Premium */
+        .card {
+            background: var(--bg-card);
+            padding: 22px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card h2 { 
+            margin-top: 0; 
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+        .card h3 { 
+            margin-top: 0; 
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #8b4513;
+        }
+        .card p {
+            line-height: 1.6;
+            font-size: 0.95rem;
+            color: #4a5568;
+            margin-bottom: 0;
+        }
+        
+        /* Botões Modernizados */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 16px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(211, 84, 0, 0.3);
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+        .btn:active { 
+            transform: scale(0.98);
+            box-shadow: 0 2px 5px rgba(211, 84, 0, 0.2);
+        }
+        .btn-whatsapp { 
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+        .btn-liturgia { 
+            background: linear-gradient(135deg, #a0522d, #8b4513);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        /* Menu Inferior Flutuante Estilo Capsula */
+        .bottom-nav {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background-color: rgba(62, 28, 4, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-around;
+            border-radius: 24px;
+            padding: 10px 6px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .nav-item {
+            text-align: center;
+            color: #b08d75;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px 0;
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-item.active { 
+            color: #fff; 
+            font-weight: 600;
+            background-color: rgba(255, 148, 77, 0.15);
+        }
+        .nav-icon { 
+            font-size: 1.35rem; 
+            margin-bottom: 4px; 
+            transition: transform 0.2s ease;
+        }
+        .nav-item:active .nav-icon {
+            transform: scale(1.15);
+        }
+        
+        .loading {
+            text-align: center;
+            color: white;
+            font-weight: 500;
+            padding: 24px;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        code {
+            background: #f8f9fa; 
+            padding: 12px; 
+            display: block; 
+            margin-top: 8px; 
+            word-break: break-all; 
+            border-radius: 10px; 
+            border: 1px solid #e2e8f0;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #4a5568;
+            text-align: center;
+        }
+
+        .valor-positivo { color: #27ae60; font-weight: 700; }
+        .valor-negativo { color: #e74c3c; font-weight: 600; }
+        
+        .lista-despesas { 
+            margin: 14px 0; 
+            padding-left: 14px; 
+            font-size: 0.9rem; 
+            border-left: 3px solid #cbd5e0;
+        }
+        .lista-despesas p { margin: 6px 0; color: #4a5568; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-icon">⛪</div>
+        <div class="header-text">
+            <h1>Paróquia São Sebastião</h1>
+            <span>Conselheiro Lafaiete - MG</span>
+        </div>
+    </header>
+
+    <div class="content">
+        <div id="avisos" class="tab-content active">
+            <div class="card">
+                <h3>⏰ Horários de Missa</h3>
+                <p><strong>Segunda a Sexta:</strong> 07h e 19h<br>
+                <strong>Sábados:</strong> 07h e 15h<br>
+                <strong>Domingos:</strong> 07h, 08h30, 10h e 19h</p>
+            </div>
+            <div id="container-avisos">
+                <div class="loading">Sincronizando avisos...</div>
+            </div>
+        </div>
+
+        <div id="liturgia" class="tab-content">
+            <div class="card">
+                <h3>Liturgia Diária</h3>
+                <p>Acompanhe as leituras e o evangelho de hoje diretamente no portal oficial da CNBB.</p>
+                <a href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" class="btn btn-liturgia">📖 Abrir Liturgia (CNBB)</a>
+            </div>
+        </div>
+
+        <div id="dizimo" class="tab-content">
+            <div class="card">
+                <h3>Dízimo e Ofertas</h3>
+                <p>Sua contribuição ajuda na manutenção de nossa paróquia e em nossas obras sociais.</p>
+                <p><strong>Chave PIX (E-mail):</strong><br>
+                <code>paroquiasaosebastiaolafaiete@gmail.com</code></p>
+                <button class="btn" onclick="copiarChavePix()">Copiar Chave PIX</button>
+            </div>
+
+            <div id="container-transparencia">
+                <div class="loading">Carregando prestação de contas...</div>
+            </div>
+        </div>
+
+        <div id="contato" class="tab-content">
+            <div class="card">
+                <h3>Secretaria Paroquial</h3>
+                <p>Estamos prontos para atender você.</p>
+                <p>📍 Conselheiro Lafaiete, MG</p>
+                <p>📞 Fone: (31) 3761-2765</p>
+                <a href="https://wa.me/553137612765?text=Olá,%20gostaria%20de%20informações%20sobre%20a%20Paróquia." target="_blank" class="btn btn-whatsapp">💬 Chamar no WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="changeTab('avisos', this)"><div class="nav-icon">🏠</div>Avisos</div>
+        <div class="nav-item" onclick="changeTab('liturgia', this)"><div class="nav-icon">📖</div>Liturgia</div>
+        <div class="nav-item" onclick="changeTab('dizimo', this)"><div class="nav-icon">💙</div>Dízimo</div>
+        <div class="nav-item" onclick="changeTab('contato', this)"><div class="nav-icon">📞</div>Contato</div>
+    </div>
+
+    <script>
+        // API Oficial estruturada no Google Apps Script
+        const URL_API = "https://script.google.com/macros/s/AKfycbzzJ1L-0k7Nnfh-MMp8clZRuNqYOSfstjpq2XzisSBjNirK3L59zMD1eU6EAXbbrMtTEA/exec";
+
+        function changeTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            element.classList.add('active');
+            document.querySelector('.content').scrollTop = 0;
+        }
+
+        function copiarChavePix() {
+            const chave = "paroquiasaosebastiaolafaiete@gmail.com";
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(chave).then(() => alert('Chave PIX copiada com sucesso!')).catch(() => alert('Erro ao copiar.'));
+            } else {
+                let textArea = document.createElement("textarea");
+                textArea.value = chave;
+                textArea.style.position = "fixed"; textArea.style.left = "-999999px";
+                document.body.appendChild(textArea); textArea.focus(); textArea.select();
+                try { document.execCommand('copy'); alert('Chave PIX copiada com sucesso!'); } catch (err) { alert('Erro ao copiar.'); }
+                textArea.remove();
+            }
+        }
+
+        async function carregarAvisos() {
+            const container = document.getElementById('container-avisos');
+            try {
+                const resposta = await fetch(URL_API + "?aba=Avisos");
+                if (!resposta.ok) throw new Error("Erro HTTP");
+                
+                const linhas = await resposta.json();
+                container.innerHTML = ''; 
+
+                for (let i = 1; i < linhas.length; i++) {
+                    if (linhas[i].length > 0 && linhas[i][0] && linhas[i][0].trim() !== '') {
+                        container.innerHTML += `
+                            <div class="card">
+                                <h3>🔔 ${linhas[i][0]}</h3>
+                                <p style="margin-bottom: 12px;">${linhas[i][2] || ""}</p>
+                                <small style="color: #a0522d; font-weight: 600;">Data: ${linhas[i][1] || ""}</small>
+                            </div>
+                        `;
+                    }
+                }
+            } catch (erro) {
+                container.innerHTML = `<div class="card"><p style="color: #c0392b;"><strong>Avisos offline.</strong> Verifique sua conexão.</p></div>`;
+            }
+        }
+
+        async function carregarTransparencia() {
+            const container = document.getElementById('container-transparencia');
+            try {
+                const resposta = await fetch(URL_API + "?aba=Transparencia");
+                if (!resposta.ok) throw new Error("Erro HTTP");
+                
+                const linhas = await resposta.json();
+                container.innerHTML = '<div class="card" style="text-align: center; padding: 16px;"><h2 style="margin-bottom: 0;">📊 Prestação de Contas</h2></div>'; 
+
+                for (let i = 1; i < linhas.length; i++) {
+                    if (linhas[i].length >= 6 && linhas[i][0] && linhas[i][0].trim() !== '') {
+                        const mes = linhas[i][0];
+                        const entradas = linhas[i][1] || "R$ 0,00";
+                        const despAguaLuz = linhas[i][2] || "R$ 0,00";
+                        const despManutencao = linhas[i][3] || "R$ 0,00";
+                        const despSocial = linhas[i][4] || "R$ 0,00";
+                        const saldo = linhas[i][5] || "R$ 0,00";
+                        const destino = linhas[i][6] || "Nenhum registro extra.";
+
+                        container.innerHTML += `
+                            <div class="card">
+                                <h3>Referência: ${mes}</h3>
+                                <p style="margin-bottom: 8px;"><strong>Total de Entradas:</strong> <span class="valor-positivo">${entradas}</span></p>
+                                
+                                <p style="margin-bottom: 2px; font-weight: 500;">Detalhamento de Despesas:</p>
+                                <div class="lista-despesas">
+                                    <p>💧 Água/Luz/Internet: <span class="valor-negativo">${despAguaLuz}</span></p>
+                                    <p>🛠️ Obras/Manutenção: <span class="valor-negativo">${despManutencao}</span></p>
+                                    <p>🤝 Pastorais/Ações Sociais: <span class="valor-negativo">${despSocial}</span></p>
+                                </div>
+                                
+                                <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 14px 0;">
+                                <p style="margin-bottom: 6px;"><strong>Saldo Final do Mês:</strong> <span style="font-size: 1.15rem; color: var(--primary-color);"><strong>${saldo}</strong></span></p>
+                                <p style="margin-top: 0;"><small style="color: var(--text-muted);"><em>Observações: ${destino}</em></small></p>
+                            </div>
+                        `;
+                    }
+                }
+            } catch (erro) {
+                container.innerHTML = `<div class="card"><p style="color: #c0392b;"><strong>Prestação de contas offline.</strong> Verifique sua conexão.</p></div>`;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            carregarAvisos();
+            carregarTransparencia();
+        });
+    </script>
+</body>
+</html>
